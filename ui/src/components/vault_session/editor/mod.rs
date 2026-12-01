@@ -1,6 +1,8 @@
+pub mod line;
+
 use freya::prelude::*;
 
-use log::{ error, debug };
+use log::{ error, debug, trace };
 
 use vault::files::{ notes::save_note_to_vault, vault_index::set_vault_index };
 use types::{ Note, VaultIndexEntry, VaultIndexEntryType };
@@ -35,10 +37,10 @@ fn cursor_ctrl_nav(editor_mut: &mut Write<'_, RopeEditor>, right: bool) {
     loop {
         if right {
             if let Some(c) = text_iter.next() {
-                println!("--> {}", c);
+                trace!("--> {}", c);
 
                 if c == ' ' || c == '.' || c == ',' {
-                    println!("found target chars!");
+                    trace!("found target chars!");
 
                     head_char = Some(c);
 
@@ -54,10 +56,10 @@ fn cursor_ctrl_nav(editor_mut: &mut Write<'_, RopeEditor>, right: bool) {
             new_pos += 1;
         } else {
             if let Some(c) = rev_text_iter.next() {
-                println!("--> {}", c);
+                trace!("--> {}", c);
 
                 if c == ' ' || c == '.' || c == ',' {
-                    println!("found target chars!");
+                    trace!("found target chars!");
 
                     head_char = Some(c);
 
@@ -87,7 +89,7 @@ fn cursor_ctrl_nav(editor_mut: &mut Write<'_, RopeEditor>, right: bool) {
     }
 
     if let Some(c) = head_char {
-        println!("previous loop was successful");
+        trace!("previous loop was successful");
         if c != ' ' {
             new_pos -= 1;
         }

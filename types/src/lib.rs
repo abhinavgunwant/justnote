@@ -2,11 +2,16 @@ mod note;
 mod vault_info;
 mod vault_index;
 mod vault_index_entry;
+mod note_content;
 
 pub use note::Note;
 pub use vault_info::VaultInfo;
 pub use vault_index::VaultIndex;
 pub use vault_index_entry::{ VaultIndexEntry, VaultIndexEntryType };
+pub use note_content::{
+    NoteContent, CellWidth, CellFontWeight, CellContent, TableRow,
+    TableContent,
+};
 
 #[derive(Debug, PartialEq)]
 pub enum VaultError {
